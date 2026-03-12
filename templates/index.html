@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimalist To-Do</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f5f5dc; /* Beige background */
+            --card-bg: #fffdfa;
+            --accent: #d2b48c; /* Tan/Sand color */
+            --text: #5d5b56;
+            --high: #e9967a;
+            --medium: #e6ccb2;
+            --low: #dddbc7;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+        }
+
+        .todo-card {
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 35px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 5px;
+            color: #4a4843;
+        }
+
+        .task-count {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--accent);
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        input[type="text"] {
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 15px;
+            outline: none;
+            background: #fff;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        select {
+            flex: 1;
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid #e0e0e0;
+            color: var(--text);
+        }
+
+        .add-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background: #fff;
+            border-radius: 18px;
+            margin-bottom: 15px;
+            border: 1px solid #f0f0f0;
+            transition: transform 0.2s;
+        }
+
+        .task-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .task-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .priority-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .dot-High { background: var(--high); }
+        .dot-Medium { background: var(--medium); }
+        .dot-Low { background: var(--low); }
+
+        .task-text.completed {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .actions a {
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            transition: background 0.2s;
+        }
+
+        .btn-done { background: #f0fdf4; color: #16a34a; }
+        .btn-delete { background: #fef2f2; color: #dc2626; }
+        
+        .btn-done:hover { background: #dcfce7; }
+        .btn-delete:hover { background: #fee2e2; }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="todo-card">
+            <h1>Daily Focus</h1>
+            <p class="task-count">You have {{ tasks|length }} tasks in your list</p>
+
+            <form action="/add" method="POST" class="input-group">
+                <input type="text" name="title" placeholder="What is your focus today?" required>
+                <div class="controls">
+                    <select name="priority">
+                        <option value="High">High Priority</option>
+                        <option value="Medium" selected>Medium Priority</option>
+                        <option value="Low">Low Priority</option>
+                    </select>
+                    <button type="submit" class="add-btn">Add</button>
+                </div>
+            </form>
+
+            <div class="task-list">
+                {% for task in tasks %}
+                <div class="task-item">
+                    <div class="task-info">
+                        <div class="priority-dot dot-{{ task.priority }}"></div>
+                        <span class="task-text {{ 'completed' if task.completed }}">
+                            {{ task.title }}
+                        </span>
+                    </div>
+                   <div class="actions">
+                        <a href="/complete/{{ task.id }}" class="btn-done">Done</a>
+                      <a href="/delete/{{ task.id }}" class="btn-delete">Delete</a>
+</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
